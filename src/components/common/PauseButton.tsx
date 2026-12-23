@@ -1,63 +1,49 @@
-import { useState } from "react";
-import type { Swiper as SwiperInstance } from "swiper";
-import "swiper/css";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { heroSlides } from "../../data/heroSlides";
-import HeroArrowButton from "./HeroArrowButton";
-import HeroSlide from "./HeroSlide";
+type PauseButtonProps = {
+  size: "sm" | "md" | "lg";
+  isPlaying: boolean;
+  label: string;
+  onClick: () => void;
+  className: string;
+};
 
-function Hero() {
-  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+// 크기 sm: 12px, md: 20px, lg: 28px
 
-  // 버튼을 누르면: 재생중이면 멈추고, 멈춰 있으면 다시 재생
-  // 이벤트 핸들러
-  function handlePauseClick() {
-    if (isPlaying) {
-    } else {
-    }
-  }
+const sizeClass = {
+  sm: "size-3",
+  md: "size-5",
+  lg: "size-7",
+};
 
+function PauseButton({
+  size,
+  isPlaying,
+  label,
+  onClick,
+  className = "",
+}: PauseButtonProps) {
   return (
-    <section>
-      <Swiper
-        modules={[Autoplay, Navigation, Pagination]}
-        slidesPerView="auto"
-        centeredSlides={true}
-        spaceBetween={16}
-        loop={true}
-        autoplay={{ delay: 3000, disableOnInteraction: true }}
-        navigation={{ prevEl: ".hero-prev", nextEl: ".hero-next" }}
-        pagination={{
-          el: ".hero-pagination",
-          type: "fraction",
-          renderFraction: (currentClass, totalClass) =>
-            `<span class="${currentClass} text-on-primary"></span> / <span class="${totalClass}"></span>`,
-        }}
+    <button
+      type="button"
+      aria-label={`${label} ${isPlaying ? "정지" : "재생"}`}
+      onClick={onClick}
+      className={`${className} ${sizeClass[size]} cursor-pointer text-on-primary`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="size-full fill-current"
       >
-        {heroSlides.map((slide) => (
-          <SwiperSlide
-            key={slide.id}
-            className="h-156.5! w-235! overflow-hidden rounded-lg"
-          >
-            {({ isActive }) => <HeroSlide slide={slide} isActive={isActive} />}
-          </SwiperSlide>
-        ))}
-
-        {/* 이전 다음 버튼 */}
-        <div className="absolute top-70.75 left-1/2 z-5 h-15 w-content -translate-x-1/2">
-          <HeroArrowButton direction="prev" />
-          <HeroArrowButton direction="next" />
-        </div>
-
-        {/* 숫자 페이지네이션, 정지/재생 버튼 */}
-        <div className="absolute bottom-0 left-1/2 z-5 h-4 w-235 -translate-x-1/2">
-          <div className="hero-pagination  absolute right-21 bottom-14 flex h-4 items-center gap-2 text-[20px] leading-4 tracking-normal text-on-primary/50"></div>
-        </div>
-      </Swiper>
-    </section>
+        {isPlaying ? (
+          <>
+            <rect x="5" y="3" width="5" height="18" rx="2.5" />
+            <rect x="14" y="3" width="5" height="18" rx="2.5" />
+          </>
+        ) : (
+          <path d="M20.2589 10.7397C21.247 11.3156 21.247 12.6844 20.2589 13.2603L7.35603 20.781C6.32416 21.3824 5 20.6741 5 19.5207L5 4.4793C5 3.32588 6.32416 2.61757 7.35604 3.21902L20.2589 10.7397Z" />
+        )}
+      </svg>
+    </button>
   );
 }
 
-export default Hero;
+export default PauseButton;
