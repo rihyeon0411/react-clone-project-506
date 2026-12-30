@@ -13,7 +13,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+<<<<<<< HEAD
     "react-router": "^8.5.5",
+=======
+>>>>>>> d89c56153a5cc2737e5b1a6f9943dd368d535231
     "swiper": "^14.5.0",
     "tailwindcss": "^4.3.5"
   },
